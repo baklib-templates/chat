@@ -10,7 +10,8 @@
 {% assign ai_search_url = script_name | append: '/-/ai-search-completion' %}
 {% assign ai_chats_url = script_name | append: '/-/ai_chats' %}
 {% assign is_historical_chat = false %}
-{% if chat and chat.messages.size > 0 %}
+{% assign chat_messages_count = chat.messages | size %}
+{% if chat and chat_messages_count > 0 %}
   {% assign is_historical_chat = true %}
 {% endif %}
 

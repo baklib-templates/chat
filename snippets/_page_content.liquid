@@ -20,7 +20,8 @@
       <p class="mb-8 text-[1.05rem] leading-relaxed text-base-content/70">{{ page.settings.description }}</p>
     {% endif %}
 
-    {% if page.settings.tags and page.settings.tags.size > 0 %}
+    {% assign page_tags_count = page.settings.tags | size %}
+    {% if page.settings.tags and page_tags_count > 0 %}
       <section class="mb-8 flex flex-wrap gap-2">
         {% for tag in page.settings.tags %}
           {% render 'tag', tag: tag %}
@@ -41,7 +42,8 @@
 
       {% if show_list %}
         {% paginate_tag page.children_in_list, as: 'pages', per: 10 %}
-          {% if pages.size > 0 %}
+          {% assign pages_count = pages | size %}
+          {% if pages_count > 0 %}
             <ul role="list" class="mt-6 divide-y divide-base-200">
               {% for child in pages %}
                 <li>

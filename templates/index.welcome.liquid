@@ -1,4 +1,5 @@
 {% assign popular_searches = page.settings.popular_searches | reg_split: "/\n/" %}
+{% assign popular_searches_count = popular_searches | size %}
 {% assign welcome_title = page.settings.welcome_title %}
 {% assign welcome_description = page.settings.welcome_description %}
 {% assign popular_searches_label = page.settings.popular_searches_label %}
@@ -6,6 +7,8 @@
 {% assign chat_disclaimer = page.settings.chat_disclaimer %}
 {% assign chat_static_url = statics['chat'] %}
 {% assign ai_chats_url = script_name | append: '/-/ai_chats' %}
+{% assign kb_root = site.pages['/'] %}
+{% assign kb_children_count = kb_root.children_in_list | size %}
 
 <div
   class="flex min-h-0 flex-1 flex-col overflow-hidden w-full"
@@ -48,10 +51,16 @@
         {% if chat_disclaimer != blank %}
           <p class="mt-3 text-center text-[11px] leading-relaxed text-base-content/45">{{ chat_disclaimer }}</p>
         {% endif %}
+        {% if kb_children_count == 0 %}
+          <div class="mt-4 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-center text-xs text-base-content/75">
+            <i class="ri-information-line mr-1 text-warning" aria-hidden="true"></i>
+            {{ 'templates.index.empty_kb_hint' | t: '当前站点尚未关联已发布的知识库文档：请在工作台进入「站点设置 → 内容来源」关联知识库后，AI 助手即可基于文档正文为您精准作答。' }}
+          </div>
+        {% endif %}
       </div>
     </div>
 
-    {% if popular_searches.size > 0 %}
+    {% if popular_searches_count > 0 %}
       <p class="mt-10 mb-3 text-xs font-semibold tracking-wider text-base-content/40 uppercase">{{ popular_searches_label }}</p>
       <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5" role="list" aria-label="{{ popular_searches_label | escape_once }}">
         {% for question in popular_searches %}

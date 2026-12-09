@@ -7,16 +7,16 @@
       "copyright": {
         "label": "备案号/版权信息",
         "info": "备案号/版权信息将显示在网站底部",
-        "default": "蜀备20240001号"
+        "default": ""
       },
       "company_name": {
         "label": "公司名称",
-        "default": "公司名称"
+        "default": "您的企业名称"
       },
       "site_description": {
         "label": "站点副标题",
         "info": "显示在左侧栏站点名称下方",
-        "default": "AI Search & Answer"
+        "default": "企业知识库智能问答助手"
       },
       "robot_name": {
         "label": "机器人名称",

@@ -234,5 +234,18 @@
         "rows": 6
       }
     ]
+  },
+  {
+    "name": "AI 与 LLM 交付",
+    "settings": [
+      {
+        "id": "llms_txt_extra",
+        "type": "textarea",
+        "label": "llms.txt 补充内容",
+        "info": "可选。保存后会追加到站点自动生成的 /llms.txt 与 /llms-full.txt 末尾（最多 8000 字符）；留空则不追加，不影响页面收录范围。",
+        "rows": 6,
+        "default": ""
+      }
+    ]
   }
 ]

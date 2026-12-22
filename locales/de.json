@@ -74,7 +74,7 @@
       "privacy_policy": "Datenschutzrichtlinie"
     },
     "page_tools": {
-      "copy_page_label": "Seite kopieren",
+      "copy_page_label": "Markdown kopieren",
       "copy_page_description": "Seite als Markdown für LLMs kopieren",
       "open_in_chatgpt": "In ChatGPT öffnen",
       "open_in_claude": "In Claude öffnen",

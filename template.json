@@ -1,0 +1,43 @@
+{
+  "id": "chat",
+  "version": "2.0.0",
+  "description": "知识问答助手：以对话检索和回答授权知识，缺少资料时明确说明。",
+  "skills": [
+    {
+      "source": "baklib-tools/skills",
+      "ids": [
+        "baklib-theme-dev",
+        "baklib-bke-markdown"
+      ]
+    }
+  ],
+  "developmentNotes": "官方 wiki 模板 `chat`，线上 theme_id `w3dsmm`。内容层级：page，正文语义字段：`content`，默认首页布局：`index.welcome`。已支持 `llms_txt_extra` 扩展与 `docs/skill` v2 协议。已知边界：没有知识来源时不能虚构答案，AI 需实际配置；AI 问答入口仅在组织与站点显式开启后渲染（R14 规范）；Liquid 模板严禁在 `if` 中直接访问 `.size` 属性，统一使用 `| size` 过滤器先赋值。 知识库投影到 Wiki 站点为拉取副本，修改原文后需手动拉取同步且同步即发布。",
+  "workflow": [
+    "在主题目录 wiki/chat 启动本地预览：baklib theme dev",
+    "打开 /!admin 选择目标站点并开启「同步模版到预览」",
+    "用 baklib theme preview set --path / --vars '{...}' 写入演示参数（勿让用户手填面板）",
+    "用 baklib theme preview url --path / 打开预览并验收桌面/移动端与 .md / llms.txt 出口"
+  ],
+  "prerequisites": [
+    "已安装 @baklib/baklib-cli（baklib）并配置访问密钥（环境变量或 baklib config）",
+    "遵循 baklib-theme-dev 规范与 Liquid .size 禁令",
+    "涉及真实媒体资源时先通过 DAM / find_assets 获取引用，禁止写入外部伪造地址"
+  ],
+  "relatedSkills": [
+    {
+      "id": "baklib-theme-dev",
+      "when": "修改 .liquid 模板、settings_schema.json、locales 与预览配置时"
+    },
+    {
+      "id": "baklib-bke-markdown",
+      "when": "编写或校对种子富文本、片段与知识库 Markdown 时"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-22",
+      "notes": "24 创第 3 步源码体检反哺：沉淀 template.json、对齐主库注册表与 Skill v2、封堵 R14 AI 穿透并清洗种子语言与占位符。"
+    }
+  ]
+}
